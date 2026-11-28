@@ -5,7 +5,7 @@ from django.db import models
 class Usuario(AbstractUser):
     telefone = models.CharField("Telefone", max_length=20, blank=True)
 
-    def __str__(self) -> None:
+    def __str__(self) -> str:
         return self.get_full_name() or self.username
 
 
@@ -24,5 +24,5 @@ class Endereco(models.Model):
         verbose_name = "Endereço"
         verbose_name_plural = "Endereços"
 
-    def __str__(self) -> None:
+    def __str__(self) -> str:
         return f"{self.lagradouro}, {self.numero} - {self.bairro}"
