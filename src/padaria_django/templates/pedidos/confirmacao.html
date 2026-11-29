@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Pedido Confirmado | Padaria Fornada Certa{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card border-0 shadow-sm text-center p-4">
+            <div class="card-body">
+                <i class="bi bi-check-circle-fill text-success display-4"></i>
+                <h1 class="h3 fw-bold mt-3">Pedido Confirmado!</h1>
+                <p class="text-muted">
+                    {% if pedido.tipo_recebimento == "RETIRADA" %}
+                        Apresente o código abaixo no balcão expresso para retirar sem pegar fila:
+                    {% else %}
+                        Seu pedido será preparado e enviado para o endereço cadastrado:
+                    {% endif %}
+                </p>
+
+                <div class="p-3 my-3 bg-warning-subtle border border-warning rounded-3">
+                    <small class="text-uppercase fw-semibold d-block">Código do Pedido</small>
+                    <span class="display-5 fw-bold font-monospace">#{{ pedido.codigo_retirada }}</span>
+                </div>
+
+                <div class="text-start bg-light p-3 rounded mb-4 small">
+                    <p class="mb-1"><strong>Modalidade:</strong> {{ pedido.get_tipo_recebimento_display }}</p>
+                    <p class="mb-1"><strong>Horário agendado:</strong> {{ pedido.horario_agendado|date:"d/m/Y H:i" }}</p>
+                    {% if pedido.endereco_entrega %}
+                        <p class="mb-1"><strong>Endereço:</strong> {{ pedido.endereco_entrega }}</p>
+                    {% endif %}
+                    <p class="mb-0"><strong>Total:</strong> R$ {{ pedido.total }}</p>
+                </div>
+
+                <a href="{% url 'core:home' %}" class="btn btn-padaria">Voltar ao Início</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "admin/index.html" %}
+{% load admin_dashboard %}
+
+{% block content %}
+{% obter_metricas_padaria as metricas %}
+
+<div class="kpi-grid">
+    <div class="kpi-card {% if metricas.pedidos_ativos > 0 %}aviso{% endif %}">
+        <div class="kpi-titulo">Pedidos na Fila</div>
+        <div class="kpi-valor">{{ metricas.pedidos_ativos }}</div>
+        <div class="kpi-sub">
+            {{ metricas.pedidos_prontos }} prontos aguardando retirada/entrega
+        </div>
+    </div>
+
+    <div class="kpi-card sucesso">
+        <div class="kpi-titulo">Radar de Fornadas</div>
+        <div class="kpi-valor">{{ metricas.fornadas_quentes }} quentinhas</div>
+        <div class="kpi-sub">{{ metricas.fornadas_forno }} fornada(s) no forno</div>
+    </div>
+
+    <div class="kpi-card {% if metricas.estoque_baixo > 0 %}alerta{% endif %}">
+        <div class="kpi-titulo">Alerta de Estoque (&le; 5 un.)</div>
+        <div class="kpi-valor">{{ metricas.estoque_baixo }}</div>
+        <div class="kpi-sub">Produtos ativos precisando de reposição</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-titulo">Qualidade (Avaliações)</div>
+        <div class="kpi-valor">{{ metricas.media_nota }} / 5.0</div>
+        <div class="kpi-sub">Média geral dos clientes</div>
+    </div>
+</div>
+
+{{ block.super }}
+{% endblock %}

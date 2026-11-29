@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Meus Pedidos | Padaria Fornada Certa{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 fw-bold mb-1">Meus Pedidos</h1>
+        <p class="text-muted mb-0">Acompanhe o preparo em tempo real e avalie suas encomendas.</p>
+    </div>
+    <a href="{% url 'catalogo:lista' %}" class="btn btn-padaria">
+        <i class="bi bi-plus-lg me-1"></i>Novo Pedido
+    </a>
+</div>
+
+{% if pedidos %}
+    <div class="row g-3">
+        {% for pedido in pedidos %}
+            <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+                        <div>
+                            <span class="fw-bold font-monospace fs-5 me-2">#{{ pedido.codigo_retirada }}</span>
+                            <span class="text-muted small">{{ pedido.criado_em|date:"d/m/Y H:i" }}</span>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge text-bg-light border text-dark">
+                                {{ pedido.get_tipo_recebimento_display }}
+                            </span>
+                            {% if pedido.status == "PRONTO" %}
+                                <span class="badge text-bg-success">{{ pedido.get_status_display }}</span>
+                            {% elif pedido.status == "FINALIZADO" %}
+                                <span class="badge text-bg-secondary">{{ pedido.get_status_display }}</span>
+                            {% elif pedido.status == "CANCELADO" %}
+                                <span class="badge text-bg-danger">{{ pedido.get_status_display }}</span>
+                            {% else %}
+                                <span class="badge text-bg-warning text-dark">{{ pedido.get_status_display }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <ul class="list-unstyled mb-2 small">
+                                    {% for item in pedido.itens.all %}
+                                        <li>{{ item.quantidade }}x {{ item.produto.nome }} &mdash; R$ {{ item.subtotal }}</li>
+                                    {% endfor %}
+                                </ul>
+                                <p class="text-muted small mb-0">
+                                    <strong>Agendado para:</strong> {{ pedido.horario_agendado|date:"d/m/Y H:i" }}
+                                    {% if pedido.endereco_entrega %}
+                                        | <strong>Entrega:</strong> {{ pedido.endereco_entrega }}
+                                    {% endif %}
+                                </p>
+                            </div>
+
+                            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                                <div class="fs-5 fw-bold mb-2">Total: R$ {{ pedido.total }}</div>
+
+                                {% if pedido.status == "FINALIZADO" %}
+                                    {% if pedido.avaliacao %}
+                                        <span class="badge text-bg-warning text-dark">
+                                            <i class="bi bi-star-fill me-1"></i>Avaliado: {{ pedido.avaliacao.nota }}/5
+                                        </span>
+                                    {% else %}
+                                        <a href="{% url 'pedidos:avaliar' pedido.id %}" class="btn btn-sm btn-outline-dark">
+                                            <i class="bi bi-star me-1"></i>Avaliar Qualidade
+                                        </a>
+                                    {% endif %}
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card border-0 shadow-sm text-center py-5">
+        <div class="card-body">
+            <h2 class="h5">Você ainda não realizou nenhum pedido</h2>
+            <p class="text-muted">Reserve seus pães pelo catálogo e retire no balcão expresso sem pegar fila.</p>
+            <a href="{% url 'catalogo:lista' %}" class="btn btn-padaria">Explorar Catálogo</a>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

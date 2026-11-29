@@ -1,0 +1,44 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/src",
+    "${workspaceFolder}/src/padaria_django",
+    "${workspaceFolder}/src/padaria_django/apps"
+  ],
+  "[html]": {
+    "editor.formatOnSave": false
+  },
+  "files.associations": {
+    "*.html": "jinja-html"
+  },
+  "emmet.includeLanguages": {
+    "jinja-html": "html"
+  },
+  "cSpell.words": [
+    "autofocus",
+    "avaliacao",
+    "Avaliacao",
+    "codigo",
+    "comentario",
+    "confirmacao",
+    "descricao",
+    "disponivel",
+    "django",
+    "endereco",
+    "Endereco",
+    "enderecos",
+    "endfor",
+    "horario",
+    "lagradouro",
+    "mdash",
+    "metricas",
+    "observacoes",
+    "padrao",
+    "REFERER",
+    "rootpass",
+    "striptags",
+    "stylesheet",
+    "tbody",
+    "thead"
+  ]
+}

@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Início | Padaria Fornada Certa{% endblock %}
+
+{% block content %}
+<!-- Banner Principal -->
+<section class="p-4 p-md-5 mb-4 rounded-3 bg-white border shadow-sm">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <span class="badge text-bg-warning mb-2">Sem filas no balcão</span>
+            <h1 class="display-6 fw-bold">Pão quentinho na hora certa, direto para você.</h1>
+            <p class="lead text-muted">
+                Acompanhe nossas fornadas em tempo real, reserve seus pães antes de sair de casa
+                e retire no balcão expresso ou receba em domicílio.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{% url 'catalogo:lista' %}" class="btn btn-padaria btn-lg">
+                    <i class="bi bi-bag-check me-1"></i>Fazer Pedido Agora
+                </a>
+                <a href="#radar-fornadas" class="btn btn-outline-secondary btn-lg">
+                    <i class="bi bi-fire me-1"></i>Ver Horários de Fornada
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Radar de Fornadas -->
+<section id="radar-fornadas" class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 fw-bold mb-0">
+            <i class="bi bi-fire text-danger me-2"></i>Radar de Fornadas
+        </h2>
+        <span class="text-muted small">Atualizado pela equipe de produção</span>
+    </div>
+
+    {% if fornadas %}
+        <div class="row g-3">
+            {% for fornada in fornadas %}
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h3 class="h5 card-title mb-0">{{ fornada.produto.nome }}</h3>
+                                {% if fornada.status == "DISPONIVEL" %}
+                                    <span class="badge text-bg-success">
+                                        <i class="bi bi-check-circle me-1"></i>Quentinho
+                                    </span>
+                                {% else %}
+                                    <span class="badge text-bg-warning">
+                                        <i class="bi bi-clock-history me-1"></i>No forno
+                                    </span>
+                                {% endif %}
+                            </div>
+                            <p class="card-text text-muted small mb-2">
+                                Previsão / Saída: <strong>{{ fornada.horario_previsto|time:"H:i" }}</strong>
+                            </p>
+                            <p class="card-text small mb-0">
+                                Lote produzido: <strong>{{ fornada.quantidade_produzida }} unidades</strong>
+                            </p>
+                        </div>
+                        <div class="card-footer bg-white border-top-0">
+                            <a href="{% url 'catalogo:lista' %}?categoria={{ fornada.produto.categoria.slug }}"
+                               class="btn btn-sm btn-outline-dark w-100">
+                                Ver no catálogo (R$ {{ fornada.produto.preco }})
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-light border">
+            Nenhuma fornada programada no momento. Confira nossos produtos disponíveis no catálogo.
+        </div>
+    {% endif %}
+</section>
+
+<!-- Produtos em Destaque -->
+<section>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 fw-bold mb-0">Disponíveis para Pedido</h2>
+        <a href="{% url 'catalogo:lista' %}" class="text-decoration-none">Ver todos &rarr;</a>
+    </div>
+    <div class="row g-3">
+        {% for produto in produtos_destaque %}
+            <div class="col-sm-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0">
+                    {% if produto.imagem %}
+                        <img src="{{ produto.imagem.url }}" class="card-img-top" alt="{{ produto.nome }}"
+                             style="height: 190px; object-fit: cover;">
+                    {% else %}
+                        <div class="bg-secondary-subtle d-flex align-items-center justify-content-center"
+                             style="height: 190px;">
+                            <i class="bi bi-image text-muted fs-1"></i>
+                        </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <span class="badge text-bg-light border mb-1">{{ produto.categoria.nome }}</span>
+                        <h3 class="h5 card-title">{{ produto.nome }}</h3>
+                        <p class="card-text text-muted small">{{ produto.descricao|truncatewords:15 }}</p>
+                    </div>
+                    <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+                        <span class="fw-bold fs-5">R$ {{ produto.preco }}</span>
+                        <span class="badge text-bg-secondary">{{ produto.estoque_disponivel }} un.</span>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -5,10 +5,11 @@ from django.conf import settings
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from usuarios.models import Endereco
+from decimal import Decimal
 
 
 def gerar_codigo_retirada() -> str:
-    return f"PAD-{uuid.uuid4().hex[:4].upper}"
+    return f"PAD-{uuid.uuid4().hex[:4].upper()}"
 
 
 class Pedido(models.Model):
@@ -55,7 +56,10 @@ class Pedido(models.Model):
         ordering = ["-criado_em"]
 
     @property
-    def total(self) -> str:
+    def total(self):
+        return sum((item.subtotal for item in self.itens.all()), Decimal("0.00"))
+
+    def __str__(self) -> str:
         return f"#{self.codigo_retirada} - {self.usuario}"
 
 

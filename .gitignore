@@ -13,7 +13,8 @@ wheels/
 .env
 
 # Database
-db.sqlite3
+src/padaria_django/db.sqlite3
 
 # Others
-media/*
+src/padaria_django/media/*
+planning.md

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Avaliar Pedido #{{ pedido.codigo_retirada }} | Padaria Fornada Certa{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h4 fw-bold mb-1">Avaliar Pedido #{{ pedido.codigo_retirada }}</h1>
+                <p class="text-muted small mb-4">
+                    Seu retorno ajuda nossa diretoria e equipe de produção a manter o padrão de qualidade dos pães.
+                </p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="{{ form.nota.id_for_label }}" class="form-label">{{ form.nota.label }}</label>
+                        {{ form.nota }}
+                    </div>
+                    <div class="mb-4">
+                        <label for="{{ form.comentario.id_for_label }}" class="form-label">{{ form.comentario.label }}</label>
+                        {{ form.comentario }}
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-padaria">Enviar Avaliação</button>
+                        <a href="{% url 'pedidos:meus_pedidos' %}" class="btn btn-outline-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

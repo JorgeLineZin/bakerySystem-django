@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Finalizar Pedido | Padaria Fornada Certa{% endblock %}
+
+{% block content %}
+<h1 class="h3 fw-bold mb-4">Finalizar Pedido</h1>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="h5 fw-bold mb-3">Como deseja receber?</h2>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="{{ form.tipo_recebimento.id_for_label }}" class="form-label">Modalidade</label>
+                        {{ form.tipo_recebimento }}
+                    </div>
+
+                    <div id="bloco-endereco" class="mb-3 d-none">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-1">
+                            <label for="{{ form.endereco_entrega.id_for_label }}" class="form-label mb-1">
+                                Endereço de entrega
+                            </label>
+                            <a href="{% url 'usuarios:cadastrar_endereco' %}?next={% url 'pedidos:checkout' %}" class="small">
+                                + Novo endereço
+                            </a>
+                        </div>
+                        {{ form.endereco_entrega }}
+                        {% if form.endereco_entrega.errors %}
+                            <div class="text-danger small mt-1">{{ form.endereco_entrega.errors|striptags }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.horario_agendado.id_for_label }}" class="form-label">{{ form.horario_agendado.label }}</label>
+                        {{ form.horario_agendado }}
+                        {% if form.horario_agendado.errors %}
+                            <div class="text-danger small mt-1">{{ form.horario_agendado.errors|striptags }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="{{ form.observacoes.id_for_label }}" class="form-label">Observações</label>
+                        {{ form.observacoes }}
+                    </div>
+
+                    <button type="submit" class="btn btn-padaria btn-lg w-100">
+                        <i class="bi bi-check2-circle me-1"></i>Confirmar Pedido (R$ {{ carrinho.get_total }})
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="h5 fw-bold mb-3">Itens Reservados</h2>
+                <ul class="list-group list-group-flush mb-3">
+                    {% for item in carrinho %}
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>{{ item.quantidade }}x {{ item.produto.nome }}</span>
+                            <span class="fw-semibold">R$ {{ item.subtotal }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+                <div class="d-flex justify-content-between fs-5 fw-bold">
+                    <span>Total</span>
+                    <span>R$ {{ carrinho.get_total }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const selectModalidade = document.getElementById("id_tipo_recebimento");
+    const blocoEndereco = document.getElementById("bloco-endereco");
+    const selectEndereco = document.getElementById("id_endereco_entrega");
+
+    if (!selectModalidade || !blocoEndereco) return;
+
+    function atualizarVisibilidadeEndereco() {
+        const ehEntrega = selectModalidade.value === "ENTREGA";
+        blocoEndereco.classList.toggle("d-none", !ehEntrega);
+        if (selectEndereco) {
+            selectEndereco.required = ehEntrega;
+        }
+    }
+
+    selectModalidade.addEventListener("change", atualizarVisibilidadeEndereco);
+    atualizarVisibilidadeEndereco();
+});
+</script>
+{% endblock %}
