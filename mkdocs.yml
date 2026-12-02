@@ -1,0 +1,54 @@
+site_name: Padaria Fornada Certa - Documentação
+site_description: Documentação técnica, arquitetura e manuais do sistema
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  language: pt
+  font:
+    text: Inter
+    code: Google Sans Code
+  palette:
+    - scheme: default
+      primary: deep orange
+      accent: orange
+      toggle:
+        icon: material/weather-night
+        name: Mudar para modo escuro
+    - scheme: slate
+      primary: brown
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Mudar para modo claro
+  features:
+    - navigation.tabs
+    - navigation.footer
+    - navigation.sections
+    - navigation.expand
+    - search.suggest
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - tables
+  - pymdownx.tabbed:
+      alternate_style: true
+  - markdown_gfm_admonition
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Visão Geral: index.md
+  - Primeiros Passos:
+      - Instalação: read/primeiros-passos/instalacao.md
+      - Configurando e rodando: read/primeiros-passos/configurando-e-rodando.md
+      - Endereços: read/primeiros-passos/enderecos.md
+      - Mock Data: read/primeiros-passos/mock-data.md
+  - Projeto:
+      - Arquitetura e Regras de Negócio: read/arquitetura-e-regras.md
+      - Manual de Uso: read/manual-de-uso.md

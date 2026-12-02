@@ -1,0 +1,110 @@
+# Padaria Fornada Certa — Sistema Web de Gestão e Pedidos
+
+![Python](https://img.shields.io/badge/python-%233670A0.svg?style=for-the-badge&logo=python&logoColor=ffdd54)
+![Django](https://img.shields.io/badge/django-%23092E20.svg?style=for-the-badge&logo=django&logoColor=white)
+![[GPL v3](LICENSE)](https://img.shields.io/badge/GPL_V3-%23801010.svg?style=for-the-badge&logo=gnu&logoColor=white)
+
+Aplicação web desenvolvida em **Django** para modernizar o atendimento e o controle de produção de uma padaria, solucionando gargalos de **filas no balcão**, **deslocamentos desnecessários de clientes** e **controle de qualidade e frescor dos pães**.
+
+## Funcionalidades
+
+- Consulta de produtos por categoria e busca por nome.
+- Radar de fornadas com status **No forno**, **Quentinho / Disponível** e **Esgotado**.
+- Carrinho armazenado na sessão, com limite automático pela quantidade em estoque.
+- Checkout com retirada expressa na loja ou entrega em endereço cadastrado.
+- Histórico de pedidos e avaliação de pedidos finalizados.
+- Painel administrativo com indicadores operacionais, estoque e qualidade.
+
+## Guia de instalação e execução
+
+Consulte o guia completo em [Instalação e Configuração](./docs/read/primeiros-passos/instalacao.md).
+
+### Resumo rápido
+
+#### Linux / macOS
+
+```bash
+uv sync
+cp .env.example .env
+uv run python src/padaria_django/manage.py migrate
+uv run python src/padaria_django/seeder.py
+uv run python src/padaria_django/manage.py runserver
+```
+
+#### Windows (PowerShell)
+
+```powershell
+uv sync
+Copy-Item .env.example .env
+uv run python src/padaria_django/manage.py migrate
+uv run python src/padaria_django/seeder.py
+uv run python src/padaria_django/manage.py runserver
+```
+
+#### Windows (CMD)
+
+```cmd
+uv sync
+copy .env.example .env
+uv run python src/padaria_django/manage.py migrate
+uv run python src/padaria_django/seeder.py
+uv run python src/padaria_django/manage.py runserver
+```
+
+Para executar também o servidor de documentação:
+
+```bash
+# Linux, macOS e Windows
+uv run mkdocs serve --dev-addr 127.0.0.1:8001
+```
+
+A aplicação estará disponível em `http://127.0.0.1:8000/`, o painel administrativo
+em `http://127.0.0.1:8000/admin/` e a documentação em `http://127.0.0.1:8001/`.
+
+### Usuários de demonstração
+
+| Usuário | Senha | Perfil |
+| --- | --- | --- |
+| `maria` | `admin123` | Diretora / superusuário |
+| `balcao` | `balcao123` | Equipe operacional |
+| `joao_silva` | `cliente123` | Cliente |
+
+Altere ou remova essas credenciais antes de publicar o sistema.
+
+## Tecnologias Utilizadas
+
+- **Backend:** Python 3.14, Django 6.1
+- **Gerenciamento de Dependências:** `uv`
+- **Banco de Dados:** SQLite
+- **Frontend:** HTML5, Bootstrap 5, Bootstrap Icons, JavaScript Vanilla (`Fetch API`)
+
+---
+
+## Estrutura do Projeto
+
+```shell
+.
+├── docs/                       # Documentação técnica e manuais de uso
+│   ├── assets/                 # Imagens e diagramas
+│   └── read/
+│       └── primeiros-passos/   # Guias de instalação e configuração
+├── src/
+│   └── padaria_django/
+│       ├── apps/
+│       │   ├── core/           # Página inicial e Radar de Fornadas
+│       │   ├── usuarios/       # Autenticação, perfil e endereços
+│       │   ├── catalogo/       # Categorias, produtos e controle de fornadas
+│       │   └── pedidos/        # Carrinho em sessão, checkout, histórico e avaliações
+│       ├── config/             # Configurações centrais (settings, urls, wsgi)
+│       ├── media/              # Uploads de imagens dos produtos
+│       ├── static/             # Arquivos estáticos
+│       ├── templates/          # Templates HTML (cliente e painel admin customizado)
+│       ├── manage.py
+│       └── seeder.py           # Script de população inicial do banco de dados
+├── pyproject.toml
+└── uv.lock
+```
+
+## Licença
+
+Projeto sobre a [Licença](LICENSE)
