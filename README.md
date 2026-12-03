@@ -2,7 +2,7 @@
 
 ![Python](https://img.shields.io/badge/python-%233670A0.svg?style=for-the-badge&logo=python&logoColor=ffdd54)
 ![Django](https://img.shields.io/badge/django-%23092E20.svg?style=for-the-badge&logo=django&logoColor=white)
-![[GPL v3](LICENSE)](https://img.shields.io/badge/GPL_V3-%23801010.svg?style=for-the-badge&logo=gnu&logoColor=white)
+[![GPL v3](https://img.shields.io/badge/GPL_V3-%23801010.svg?style=for-the-badge&logo=gnu&logoColor=white)](./LICENSE)
 
 Aplicação web desenvolvida em **Django** para modernizar o atendimento e o controle de produção de uma padaria, solucionando gargalos de **filas no balcão**, **deslocamentos desnecessários de clientes** e **controle de qualidade e frescor dos pães**.
 
