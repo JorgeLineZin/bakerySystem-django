@@ -18,7 +18,16 @@ Including another URLconf
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import include, path
+from django.urls import include, path, re_path
+from django.views.generic.base import RedirectView
+from django.views.static import serve
+
+
+def serve_documentation(request, path):
+    if path.endswith("/"):
+        path = f"{path}index.html"
+    return serve(request, path, document_root=settings.PROJECT_ROOT / "site")
+
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -33,4 +42,10 @@ admin.site.site_title = "Administração | Fornada Certa"
 admin.site.index_title = "Painel de Controle de Padaria"
 
 if settings.DEBUG:
+    urlpatterns += [
+        path("docs/", RedirectView.as_view(url="/docs/index.html", permanent=False)),
+        path("docs", RedirectView.as_view(url="/docs/", permanent=False)),
+    ]
+
+    urlpatterns += [re_path(r"^docs/(?P<path>.+)$", serve_documentation)]
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

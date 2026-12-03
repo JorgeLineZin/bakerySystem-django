@@ -46,193 +46,62 @@ Crie o arquivo `.env` na raiz do projeto (baseado no `.env.example`)
 
 ## 2. Criar e popular o banco de dados
 
-=== "Linux / macOS"
+=== "uv"
 
-    === "uv"
+    ```bash
+    uv run python src/padaria_django/manage.py migrate
+    uv run python src/padaria_django/seeder.py
+    ```
 
-        ```bash
-        uv run python src/padaria_django/manage.py migrate
-        uv run python src/padaria_django/seeder.py
-        ```
+=== "python padrão"
 
-    === "python padrão"
-
-        ```bash
-        python src/padaria_django/manage.py migrate
-        python src/padaria_django/seeder.py
-        ```
-
-=== "Windows (PowerShell)"
-
-    === "uv"
-
-        ```powershell
-        uv run python src/padaria_django/manage.py migrate
-        uv run python src/padaria_django/seeder.py
-        ```
-
-    === "python padrão"
-
-        ```powershell
-        python src/padaria_django/manage.py migrate
-        python src/padaria_django/seeder.py
-        ```
-
-=== "Windows (CMD)"
-
-    === "uv"
-
-        ```cmd
-        uv run python src/padaria_django/manage.py migrate
-        uv run python src/padaria_django/seeder.py
-        ```
-
-    === "python padrão"
-
-        ```cmd
-        python src/padaria_django/manage.py migrate
-        python src/padaria_django/seeder.py
-        ```
+    ```bash
+    python src/padaria_django/manage.py migrate
+    python src/padaria_django/seeder.py
+    ```
 
 ## Opcional: criar um superusuário próprio
 
-=== "Linux / macOS"
+=== "uv"
 
-    === "uv"
+    ```bash
+    uv run python src/padaria_django/manage.py createsuperuser
+    ```
 
-        ```bash
-        uv run python src/padaria_django/manage.py createsuperuser
-        ```
+=== "python padrão"
 
-    === "python padrão"
-
-        ```bash
-        source .venv/bin/activate
-        python src/padaria_django/manage.py createsuperuser
-        ```
-
-=== "Windows (PowerShell)"
-
-    === "uv"
-
-        ```powershell
-        uv run python src/padaria_django/manage.py createsuperuser
-        ```
-
-    === "python padrão"
-
-        ```powershell
-        .venv\Scripts\Activate.ps1
-        python src/padaria_django/manage.py createsuperuser
-        ```
-
-=== "Windows (CMD)"
-
-    === "uv"
-
-        ```cmd
-        uv run python src/padaria_django/manage.py createsuperuser
-        ```
-
-    === "python padrão"
-
-        ```cmd
-        .venv\Scripts\activate.bat
-        python src/padaria_django/manage.py createsuperuser
-        ```
+    ```bash
+    python src/padaria_django/manage.py createsuperuser
+    ```
 
 ## 3. Iniciar o servidor
 
-=== "Linux / macOS"
+O comando `runserver` gera a documentação automaticamente. Com o Django ativo, acesse a aplicação em `http://127.0.0.1:8000/` e a documentação em `http://127.0.0.1:8000/docs/`.
 
-    === "uv"
+=== "uv"
 
-        ```bash
-        uv run python src/padaria_django/manage.py runserver
-        ```
+    ```bash
+    uv run python src/padaria_django/manage.py runserver
+    ```
 
-    === "python padrão"
+=== "python padrão"
 
-        ```bash
-        source .venv/bin/activate
-        python src/padaria_django/manage.py runserver
-        ```
-
-=== "Windows (PowerShell)"
-
-    === "uv"
-
-        ```powershell
-        uv run python src/padaria_django/manage.py runserver
-        ```
-
-    === "python padrão"
-
-        ```powershell
-        .venv\Scripts\Activate.ps1
-        python src/padaria_django/manage.py runserver
-        ```
-
-=== "Windows (CMD)"
-
-    === "uv"
-
-        ```cmd
-        uv run python src/padaria_django/manage.py runserver
-        ```
-
-    === "python padrão"
-
-        ```cmd
-        .venv\Scripts\activate.bat
-        python src/padaria_django/manage.py runserver
-        ```
+    ```bash
+    python src/padaria_django/manage.py runserver
+    ```
 
 ## Executar somente a documentação
 
-=== "Linux / macOS"
+Para iniciar somente a documentação, sem o servidor Django, use um dos comandos abaixo. Ela ficará disponível em `http://127.0.0.1:8001/`.
 
-    === "uv"
+=== "uv"
 
-        ```bash
-        uv run mkdocs serve --dev-addr 127.0.0.1:8001
-        ```
+    ```bash
+    uv run mkdocs serve --dev-addr 127.0.0.1:8001
+    ```
 
-    === "pip"
+=== "pip"
 
-        ```bash
-        source .venv/bin/activate
-        python -m mkdocs serve --dev-addr 127.0.0.1:8001
-        ```
-
-=== "Windows (PowerShell)"
-
-    === "uv"
-
-        ```powershell
-        uv run mkdocs serve --dev-addr 127.0.0.1:8001
-        ```
-
-    === "pip"
-
-        ```powershell
-        .venv\Scripts\Activate.ps1
-        python -m mkdocs serve --dev-addr 127.0.0.1:8001
-        ```
-
-=== "Windows (CMD)"
-
-    === "uv"
-
-        ```cmd
-        uv run mkdocs serve --dev-addr 127.0.0.1:8001
-        ```
-
-    === "pip"
-
-        ```cmd
-        .venv\Scripts\activate.bat
-        python -m mkdocs serve --dev-addr 127.0.0.1:8001
-        ```
-
-A documentação ficará disponível em `http://127.0.0.1:8001/`
+    ```bash
+    python -m mkdocs serve --dev-addr 127.0.0.1:8001
+    ```

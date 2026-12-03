@@ -19,7 +19,12 @@ Aplicação web desenvolvida em **Django** para modernizar o atendimento e o con
 
 Consulte o guia completo em [Instalação e Configuração](./docs/read/primeiros-passos/instalacao.md).
 
+O projeto conta com documentação feita com [MkDocs](https://www.mkdocs.org/). Ao iniciar o Django, ela é gerada automaticamente e fica disponível em `/docs/`, na mesma porta `8000`. Também é possível executar somente a documentação na porta `8001`.
+
 ### Resumo rápido
+
+<details>
+    <summary>Com UV</summary>
 
 #### Linux / macOS
 
@@ -51,15 +56,82 @@ uv run python src/padaria_django/seeder.py
 uv run python src/padaria_django/manage.py runserver
 ```
 
-Para executar também o servidor de documentação:
+</details>
+
+<details>
+    <summary>Com python padrão</summary>
+
+#### Linux / macOS
 
 ```bash
-# Linux, macOS e Windows
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+python src/padaria_django/manage.py migrate
+python src/padaria_django/seeder.py
+python src/padaria_django/manage.py runserver
+```
+
+#### Windows (PowerShell)
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+python src/padaria_django/manage.py migrate
+python src/padaria_django/seeder.py
+python src/padaria_django/manage.py runserver
+```
+
+#### Windows (CMD)
+
+```cmd
+python -m venv .venv
+.venv\Scripts\activate.bat
+pip install -r requirements.txt
+copy .env.example .env
+python src/padaria_django/manage.py migrate
+python src/padaria_django/seeder.py
+python src/padaria_django/manage.py runserver
+```
+
+</details>
+
+### Executar somente a documentação
+
+Com UV (Linux, macOS e Windows):
+
+```bash
 uv run mkdocs serve --dev-addr 127.0.0.1:8001
 ```
 
+Com Python/pip, ative o ambiente virtual antes de iniciar o servidor:
+
+```bash
+# Linux / macOS
+source .venv/bin/activate
+python -m mkdocs serve --dev-addr 127.0.0.1:8001
+```
+
+```powershell
+# Windows (PowerShell)
+.venv\Scripts\Activate.ps1
+python -m mkdocs serve --dev-addr 127.0.0.1:8001
+```
+
+```cmd
+:: Windows (CMD)
+.venv\Scripts\activate.bat
+python -m mkdocs serve --dev-addr 127.0.0.1:8001
+```
+
+<br>
+
 A aplicação estará disponível em `http://127.0.0.1:8000/`, o painel administrativo
-em `http://127.0.0.1:8000/admin/` e a documentação em `http://127.0.0.1:8001/`.
+em `http://127.0.0.1:8000/admin/` e a documentação em `http://127.0.0.1:8000/docs/`.
+Ao executar somente a documentação, ela estará em `http://127.0.0.1:8001/`.
 
 ### Usuários de demonstração
 

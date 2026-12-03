@@ -461,6 +461,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#repositorios-disponiveis-em" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repositórios disponíveis em
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#1-clonar-o-repositorio" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -781,6 +792,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#repositorios-disponiveis-em" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repositórios disponíveis em
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#1-clonar-o-repositorio" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -874,19 +896,35 @@
 <p>Para uma melhor experiencia recomendo utilizar a ferramenta <a href="https://docs.astral.sh/uv/">UV</a></p>
 </div>
 <hr />
+<h2 id="repositorios-disponiveis-em">Repositórios disponíveis em</h2>
+<ul>
+<li><a href="https://github.com/JorgeLineZin/bakerySystem-django" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+<li><a href="https://gitlab.com/ylippe/bakerysystem-django" target="_blank" rel="noopener noreferrer">GitLab</a></li>
+</ul>
 <h2 id="1-clonar-o-repositorio">1. Clonar o repositório</h2>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>&lt;&gt;
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">GitHub</label><label for="__tabbed_1_2">GitLab</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/JorgeLineZin/bakerySystem-django.git
 <span class="nb">cd</span><span class="w"> </span>padaria-django
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://gitlab.com/ylippe/bakerysystem-django.git
+<span class="nb">cd</span><span class="w"> </span>padaria-django
+</code></pre></div>
+</div>
+</div>
+</div>
 <hr />
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">uv</label><label for="__tabbed_1_2">python padrão</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">uv</label><label for="__tabbed_2_2">python padrão</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <h2 id="1-criar-ambiente-virtual-e-instalar-dependencias">1. Criar ambiente virtual e instalar dependências</h2>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>sync
 </code></pre></div>
 <h2 id="2-ative-o-ambiente-virtual">2. Ative o ambiente virtual</h2>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Linux / macOS</label><label for="__tabbed_2_2">Windows (PowerShell)</label><label for="__tabbed_2_3">Windows (CMD)</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Linux / macOS</label><label for="__tabbed_3_2">Windows (PowerShell)</label><label for="__tabbed_3_3">Windows (CMD)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
@@ -902,13 +940,17 @@
 </div>
 </div>
 </div>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>no <code>uv</code> não é necessário ativar o ambiente virtual ao não ser que queira executar os comandos sem a necessidade do <code>uv run &lt;comando&gt;</code></p>
+</div>
 </div>
 <div class="tabbed-block">
 <h2 id="1-criar-ambiente-virtual">1. Criar ambiente virtual</h2>
 <div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
 </code></pre></div>
 <h2 id="2-ative-o-ambiente-virtual_1">2. Ative o ambiente virtual</h2>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Linux / macOS</label><label for="__tabbed_3_2">Windows (PowerShell)</label><label for="__tabbed_3_3">Windows (CMD)</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><input id="__tabbed_4_3" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Linux / macOS</label><label for="__tabbed_4_2">Windows (PowerShell)</label><label for="__tabbed_4_3">Windows (CMD)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
