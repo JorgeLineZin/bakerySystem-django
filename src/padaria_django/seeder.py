@@ -5,6 +5,9 @@ from decimal import Decimal
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = BASE_DIR.parent.parent
+MOCK_ASSETS_DIR = PROJECT_ROOT / "docs" / "assets" / "mockAssets"
+
 sys.path.insert(0, str(BASE_DIR))
 sys.path.insert(0, str(BASE_DIR / "apps"))
 
@@ -17,6 +20,7 @@ django.setup()
 from catalogo.models import Categoria, Fornada, Produto
 from django.contrib.auth.models import Group, Permission
 from django.contrib.contenttypes.models import ContentType
+from django.core.files import File
 from django.db import transaction
 from django.utils import timezone
 from pedidos.models import AvaliacaoPedido, ItemPedido, Pedido
@@ -118,6 +122,21 @@ def criar_usuarios(grupo_operacional):
     return cliente1, endereco1, cliente2
 
 
+def vincular_imagem_produto(produto, nome_arquivo):
+    if not nome_arquivo or produto.imagem:
+        return
+
+    caminho_imagem = MOCK_ASSETS_DIR / nome_arquivo
+    if not caminho_imagem.exists():
+        print(
+            f" [!] Aviso: imagem '{nome_arquivo}' não encontrada em {MOCK_ASSETS_DIR}"
+        )
+        return
+
+    with caminho_imagem.open("rb") as arquivo_img:
+        produto.imagem.save(nome_arquivo, File(arquivo_img), save=True)
+
+
 def criar_catalogo_e_fornadas():
     categorias_dados = [
         ("Pães Tradicionais", "paes-tradicionais"),
@@ -138,6 +157,7 @@ def criar_catalogo_e_fornadas():
             "preco": Decimal("1.50"),
             "estoque_disponivel": 60,
             "eh_pao": True,
+            "arquivo_imagem": "pao-frances.jpg",
         },
         {
             "categoria": categorias["paes-especiais"],
@@ -146,6 +166,7 @@ def criar_catalogo_e_fornadas():
             "preco": Decimal("8.90"),
             "estoque_disponivel": 14,
             "eh_pao": True,
+            "arquivo_imagem": "baguete-rustica.jpg",
         },
         {
             "categoria": categorias["paes-especiais"],
@@ -154,6 +175,7 @@ def criar_catalogo_e_fornadas():
             "preco": Decimal("11.50"),
             "estoque_disponivel": 10,
             "eh_pao": True,
+            "arquivo_imagem": "pao-integral-multicereais.jpg",
         },
         {
             "categoria": categorias["paes-tradicionais"],
@@ -162,6 +184,7 @@ def criar_catalogo_e_fornadas():
             "preco": Decimal("3.50"),
             "estoque_disponivel": 25,
             "eh_pao": True,
+            "arquivo_imagem": "pao-de-queijo-mineiro.jpg",
         },
         {
             "categoria": categorias["bolos-e-doces"],
@@ -170,6 +193,7 @@ def criar_catalogo_e_fornadas():
             "preco": Decimal("7.00"),
             "estoque_disponivel": 12,
             "eh_pao": False,
+            "arquivo_imagem": "bolo-de-fuba-cremoso.jpg",
         },
         {
             "categoria": categorias["salgados"],
@@ -178,15 +202,20 @@ def criar_catalogo_e_fornadas():
             "preco": Decimal("9.50"),
             "estoque_disponivel": 4,  # Estoque propositalmente baixo para testar alerta no Admin
             "eh_pao": False,
+            "arquivo_imagem": "croissant-de-presunto-e-queijo.jpg",
         },
     ]
 
     produtos = {}
     for item in produtos_dados:
+        dados_produto = item.copy()
+        nome_arquivo = dados_produto.pop("arquivo_imagem", None)
+
         prod, _ = Produto.objects.get_or_create(
-            nome=item["nome"],
-            defaults=item,
+            nome=dados_produto["nome"],
+            defaults=dados_produto,
         )
+        vincular_imagem_produto(prod, nome_arquivo)
         produtos[prod.nome] = prod
 
     agora = timezone.localtime()
