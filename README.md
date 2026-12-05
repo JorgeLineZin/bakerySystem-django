@@ -177,6 +177,26 @@ Altere ou remova essas credenciais antes de publicar o sistema.
 └── uv.lock
 ```
 
+---
+
+## 👥 Desenvolvedor
+
+<div align="center">
+  <a href="https://github.com">
+    <img style="border-radius: 50%;" src="https://avatars.githubusercontent.com/u/58451132?v=4" width="110px;" alt="Foto de Perfil"/>
+  </a>
+  <br />
+  <sub><b>J.Felipe</b></sub>
+  <br />
+  <sub>Desenvolvedor do Projeto</sub>
+  <br /><br />
+
+  [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/JorgeLineZin)
+  [![GitLab](https://img.shields.io/badge/GitLab-330F63?style=for-the-badge&logo=gitlab&logoColor=whitehttps://shields.io)](https://gitlab.com/ylippe)
+</div>
+
+---
+
 ## Licença
 
-Projeto sobre a [Licença](LICENSE)
+Esse projeto está sob licença. Veja o arquivo [Licença](LICENSE) para mais detalhes.
