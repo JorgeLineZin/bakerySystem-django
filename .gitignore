@@ -1,6 +1,7 @@
 # Python-generated files
 __pycache__/
 *.py[oc]
+*.py[cod]
 build/
 dist/
 wheels/
@@ -14,7 +15,10 @@ wheels/
 
 # Database
 src/padaria_django/db.sqlite3
+db.sqlite3
 
 # Others
 src/padaria_django/media/*
+media/*
+!media/.gitkeep
 planning.md
