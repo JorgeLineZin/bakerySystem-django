@@ -52,3 +52,4 @@ nav:
   - Projeto:
       - Arquitetura e Regras de Negócio: read/arquitetura-e-regras.md
       - Manual de Uso: read/manual-de-uso.md
+      - Testes Automatizados: read/testes.md

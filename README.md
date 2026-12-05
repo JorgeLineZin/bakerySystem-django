@@ -6,6 +6,20 @@
 
 Aplicação web desenvolvida em **Django** para modernizar o atendimento e o controle de produção de uma padaria, solucionando gargalos de **filas no balcão**, **deslocamentos desnecessários de clientes** e **controle de qualidade e frescor dos pães**.
 
+<h2 align="center">📸 Preview do Projeto</h2>
+
+<p align="center">
+  <!-- Imagem 1: Destaque Principal (Vitrine Desktop) -->
+  <img src="./docs/assets/readmeAssets/desktop-vitrine.png" alt="Vitrine e Radar de Fornadas" width="98%" />
+</p>
+
+<p align="center">
+  <!-- Imagens 2, 3 e 4: Lado a lado -->
+  <img src="./docs/assets/readmeAssets/mobile-vitrine.png" alt="Versão Mobile" width="32%" />
+  <img src="./docs/assets/readmeAssets/painel-admin.png" alt="Painel de Gestão e Balcão" width="32%" />
+  <img src="./docs/assets/readmeAssets/documentacao.png" alt="Documentação do Sistema" width="32%" />
+</p>
+
 ## Funcionalidades
 
 - Consulta de produtos por categoria e busca por nome.
@@ -132,6 +146,25 @@ python -m mkdocs serve --dev-addr 127.0.0.1:8001
 A aplicação estará disponível em `http://127.0.0.1:8000/`, o painel administrativo
 em `http://127.0.0.1:8000/admin/` e a documentação em `http://127.0.0.1:8000/docs/`.
 Ao executar somente a documentação, ela estará em `http://127.0.0.1:8001/`.
+
+### Testes automatizados
+
+Na raiz do projeto, execute a suíte de testes do Django:
+
+```bash
+uv run python src/padaria_django/manage.py test
+```
+
+Para executar somente os testes da aplicação de pedidos:
+
+```bash
+uv run python src/padaria_django/manage.py test pedidos
+```
+
+Os testes atuais cobrem o limite do carrinho pelo estoque, o checkout com retirada,
+a atualização do estoque e código de retirada, além do bloqueio de avaliações para
+pedidos não finalizados. Mais detalhes estão em
+[Testes Automatizados](./docs/read/testes.md).
 
 ### Usuários de demonstração
 

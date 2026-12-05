@@ -105,3 +105,21 @@ Para iniciar somente a documentação, sem o servidor Django, use um dos comando
     ```bash
     python -m mkdocs serve --dev-addr 127.0.0.1:8001
     ```
+
+## Executar os testes
+
+=== "uv"
+
+    ```bash
+    uv run python src/padaria_django/manage.py test pedidos
+    ```
+
+=== "python padrão"
+
+    ```bash
+    python src/padaria_django/manage.py test pedidos
+    ```
+
+Os testes atuais verificam o limite do carrinho pelo estoque, o checkout com retirada
+e a criação do código de retirada, além do bloqueio de avaliações antes da finalização.
+Consulte a página [Testes Automatizados](../testes.md) para detalhes.
